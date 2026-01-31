@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      PHOTOS_DIR: /app/test_photos
+      LOGGING: "1"
+      CHUNK_DELAY: "0"
+    volumes:
+      - .:/app

@@ -36,6 +36,34 @@ python server.py
 
 Сервер запустится на порту 8080, чтобы проверить его работу перейдите в браузере на страницу [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
 
+## Параметры запуска
+
+Можно менять настройки через аргументы командной строки или переменные окружения.
+
+Аргументы:
+
+```bash
+python server.py --photos-dir ./test_photos
+python server.py --delay 0.2
+python server.py --no-log
+```
+
+Переменные окружения:
+
+```bash
+PHOTOS_DIR=./test_photos CHUNK_DELAY=0.2 LOGGING=1 python server.py
+```
+
+## Запуск в Docker
+
+Сборка и запуск dev-версии:
+
+```bash
+docker-compose up --build
+```
+
+Сервер будет доступен на [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
+
 ## Как развернуть на сервере
 
 ```bash
