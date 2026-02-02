@@ -54,19 +54,21 @@ async def archive(request):
         if proc.returncode != 0:
             stderr = await proc.stderr.read()
             raise RuntimeError(stderr.decode('utf-8', errors='replace').strip())
-    except (asyncio.CancelledError, ConnectionResetError, BrokenPipeError):
+    except asyncio.CancelledError:
+        logger.debug('Download was interrupted')
+        raise
+    except (ConnectionResetError, BrokenPipeError):
         logger.debug('Download was interrupted')
     finally:
         if proc.returncode is None:
             proc.terminate()
             try:
                 await asyncio.shield(proc.communicate())
-            except asyncio.CancelledError:
+            except Exception as exc:
                 proc.kill()
                 await proc.communicate()
-            except Exception:
-                proc.kill()
-                await proc.communicate()
+                if isinstance(exc, asyncio.CancelledError):
+                    raise
 
     return response
 
